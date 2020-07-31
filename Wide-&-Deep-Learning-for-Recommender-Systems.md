@@ -1,6 +1,4 @@
-# Wide & Deep Learning for Recommender Systems
-
-( https://arxiv.org/abs/1606.07792 )
+paper_link : ( https://arxiv.org/abs/1606.07792 )
 
 
 ## Introduction
