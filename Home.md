@@ -1,3 +1,8 @@
+# Wide & Deep Learning for Recommender Systems
+
+( https://arxiv.org/abs/1606.07792 )
+
+
 ## Introduction
 
 Memorization은 과거 이력 데이터에서 사용 가능한 상관관계를 사용하고, 아이템이나 Feature의 동시 사용도를 학습하여 느슨하게 정의함. Memorization 기반 추천은 Topical 유저가 이미 작업을 수행한 아이템과 직접 관련이 있음
