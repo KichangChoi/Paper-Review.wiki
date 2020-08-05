@@ -14,11 +14,23 @@ FM모델은 linear 시간으로 학습 될 수 있으므로 파라미터 숫자�
 여기서는 매우 sparse한 상황을 다룬다. 전체 데이터보다 실제 유저가 평가한 영화 별점 점수는 훨씬 더 작은 크기이며 범주형 데이터가 많을 수록 더욱 sparse한 데이터가 된다.
 
 영화 평점 데이터를 example로 설명하고자 한다. 아래 그림과 같다.
-
+![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/01.JPG)
 한 행에는 하나의 User, 하나의 Item이 들어가는 것을 확인할 수 있다. 세번째 feature는 모든 영화에 대한 평점 Matrix는 행의 합이 1이 되도록 Normalized되었다. 그리고 마지막 feature는 최근에 매긴 평점 영화를 알려준다.
 
 ## Factorization Machines
+FM 모델의 equation은 아래와 같음
+![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/02.JPG)
 
+V는 k개의 열을 가진 matrix이며 k는 factorization의 차원을 정의하는 하이퍼파라미터이다. 2-way FM은 변수간의 단일 예측 변수와 output간의 상호작용 뿐만 아니라 pairwise한 피처 조합과 output 사이의 상호작용도 추정할 수 있음
+
+계산적인 측면에서 보면, 앞서 확인한 방정식의 계산 복잡성은 O(kn^2)이지만, 이를 다시 변형하여 linear 모델로 만들 수 있음. pairwise 상호작용 부분은 아래와 같이 재표현 할 수 있다.
+![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/04.JPG)
+이 식은 O(kn)의 복잡도를 가진다.
+
+앞서 확인한 것처럼, FM은 선형적으로 계산되는 모델식을 가진다. 따라서 모델 파라미터들은 Gradient Descent 방법으로 학습하는 것이 가능하다. 아래와 같이 표현할 수 있음
+![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/05.JPG)
+
+∑vx는 i에 독립적이기 때문에 미리 계산 할 수 있다. 그러므로 해당 Gradient는 O(1)만에 계산 할 수 있다. 그리고 희소한 모든 데이터(x, y)를 위한 업데이트는 O(kn)안에 이루어짐
 
 ## FMs vs SVMs
 
@@ -27,10 +39,6 @@ FM모델은 linear 시간으로 학습 될 수 있으므로 파라미터 숫자�
 
 
 ## Conclusion And Future Work
-
-
-![equation](http://latex.codecogs.com/png.latex?s%3D%5Ctext%20%7B%20sensor%20reading%20%7D) 
-![equation](http://latex.codecogs.com/gif.latex?P%28s%20%7C%20O_t%20%29%3D%5Ctext%20%7B%20Probability%20of%20a%20sensor%20reading%20value%20when%20sleep%20onset%20is%20observed%20at%20a%20time%20bin%20%7D%20t)
-<img src="https://latex.codecogs.com/svg.latex?O_t=\text { Onset event at time bin } t " /> 
-![equation](http://latex.codecogs.com/svg.latex?P%28s%20%7C%20O_t%20%29%3D%5Ctext%20%7B%20Probability%20of%20a%20sensor%20reading%20value%20when%20sleep%20onset%20is%20observed%20at%20a%20time%20bin%20%7D%20t)
-![equation](http://latex.codecogs.com/png.latex?P%28s%20%7C%20O_t%20%29%3D%5Ctext%20%7B%20Probability%20of%20a%20sensor%20reading%20value%20when%20sleep%20onset%20is%20observed%20at%20a%20time%20bin%20%7D%20t)
+FM 모델은 factorized된 파라미터로 가능한 모든 interaction을 이용하여 모델링을 수행한다. 이러한 방식은 2가지 장점을 지닌다.
+아무리 희소한 환경에서도 값들 사이의 상호작용을 추정할 수 있다. 또한 이는 관측되지 않은 상호작용을 일반화하는 것도 가능하게 함
+학습 및 예측에 소요되는 시간이 linear 시간이고, 이에 따라 파라미터의 수도 linear한 모델임. 따라서 SGD로 최적화를 수행하는 것이 가능함
