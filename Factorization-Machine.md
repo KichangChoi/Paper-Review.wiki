@@ -15,6 +15,7 @@ FM모델은 linear 시간으로 학습 될 수 있으므로 파라미터 숫자�
 
 영화 평점 데이터를 example로 설명하고자 한다. 아래 그림과 같다.
 ![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/01.JPG)
+
 한 행에는 하나의 User, 하나의 Item이 들어가는 것을 확인할 수 있다. 세번째 feature는 모든 영화에 대한 평점 Matrix는 행의 합이 1이 되도록 Normalized되었다. 그리고 마지막 feature는 최근에 매긴 평점 영화를 알려준다.
 
 ## Factorization Machines
@@ -24,10 +25,12 @@ FM 모델의 equation은 아래와 같음
 V는 k개의 열을 가진 matrix이며 k는 factorization의 차원을 정의하는 하이퍼파라미터이다. 2-way FM은 변수간의 단일 예측 변수와 output간의 상호작용 뿐만 아니라 pairwise한 피처 조합과 output 사이의 상호작용도 추정할 수 있음
 
 계산적인 측면에서 보면, 앞서 확인한 방정식의 계산 복잡성은 O(kn^2)이지만, 이를 다시 변형하여 linear 모델로 만들 수 있음. pairwise 상호작용 부분은 아래와 같이 재표현 할 수 있다.
+
 ![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/04.JPG)
 이 식은 O(kn)의 복잡도를 가진다.
 
 앞서 확인한 것처럼, FM은 선형적으로 계산되는 모델식을 가진다. 따라서 모델 파라미터들은 Gradient Descent 방법으로 학습하는 것이 가능하다. 아래와 같이 표현할 수 있음
+
 ![](https://greeksharifa.github.io/public/img/Machine_Learning/2019-12-21-FM/05.JPG)
 
 ∑vx는 i에 독립적이기 때문에 미리 계산 할 수 있다. 그러므로 해당 Gradient는 O(1)만에 계산 할 수 있다. 그리고 희소한 모든 데이터(x, y)를 위한 업데이트는 O(kn)안에 이루어짐
