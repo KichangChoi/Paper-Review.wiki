@@ -36,10 +36,15 @@ V는 k개의 열을 가진 matrix이며 k는 factorization의 차원을 정의�
 ∑vx는 i에 독립적이기 때문에 미리 계산 할 수 있다. 그러므로 해당 Gradient는 O(1)만에 계산 할 수 있다. 그리고 희소한 모든 데이터(x, y)를 위한 업데이트는 O(kn)안에 이루어짐
 
 ## FMs vs SVMs
-
+Summary
+1) FM모델이 sparse한 상황에서 SVM보다 파라미터 추정이 잘 됨
+2) SVM은 non-linear 모델이므로 dual problem으로 해를 구하는 반면 FM은 primal problem으로 해를 직접 구할 수 있다.
+3) SVM은 support vector에 모델 의존도가 높지만 FM은 독립적이다 그래서 sparse한 상황에서도 좋음
 
 ## FMs vs Other Factorization Models
-
+Summary
+1) PARAFAC나 MF 같은 factorization 모델은 general 모델이 아님. 이것들은 피처 벡터가 one hot 벡터로 구성되어야 함. 그에 반해 FM은 어떠한 피처 포맷이라도 작동한다.
+2) MF, PARAFAC, SVD++, PITF, FPMC와 같은 기존 factorization model의 역할을 FM은 수행할 수 있다. 역은 성립하지 못함
 
 ## Conclusion And Future Work
 FM 모델은 factorized된 파라미터로 가능한 모든 interaction을 이용하여 모델링을 수행한다. 이러한 방식은 2가지 장점을 지닌다.
