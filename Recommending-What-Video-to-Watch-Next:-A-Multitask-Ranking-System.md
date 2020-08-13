@@ -38,6 +38,7 @@ Scalability는 본 논문의 배경이 수십억 유저에게 수십억 규모�
 앞서 밝힌것 처럼 유저 피드백을 engagement behavior(클릭, 시청여부등)와 satisfaction behavior(좋아요, 싫어요 등)으로 나눔. 결국 multiple objectives로 이것들을 판별하거나, 추정하는 문제임. 추천 영상들을 serving해야하는 이슈가 있기 때문에 단순한 point-wise 랭킹 모델을 선택함. 최근의 추천 시스템의 대세는 pair-wise이지만 계산 비용이 더 크므로 배제함을 알 수 있다. 각각의 objectives를 binary classification task와 regression task로 나누어 추정하고 있으며 전자의 경우 cross entropy loss, 후자의 경우 squared loss로 목적함수를 설정하였다고 밝히고 있음
 
 expert network에 대한 수식은 아래와 같음. task k에 대한 prediction y를 추정하며 hidden layer h에 아래 n개의 expert output의 summation 값을 통과시킨 결과이다.
+
 ![equation](https://latex.codecogs.com/svg.latex?y_%7Bk%7D%3Dh%5E%7Bk%7D%5Cleft%20%28%20f%5E%7Bk%7D%5Cleft%20%28%20x%20%5Cright%20%29%20%5Cright%20%29%20%2C%20where%20f%5E%7Bk%7D%28x%29%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7Dg_%7B%28i%29%7D%5E%7Bk%7D%28x%29f_%7Bi%7D%28x%29)
 
 여기서 x는 shared embedding input이며 g게이트를 상수로 하여 on, off를 가리게됨. g게이트는 아래와 같이 softmax function을 사용함을 밝히고 있음
