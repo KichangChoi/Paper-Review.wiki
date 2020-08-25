@@ -14,6 +14,8 @@ Training Data가 커짐에 따라 Capacity가 높은 Deep Learning 모델들이 
 
 ## 2. The Structure of The Mixture of Experts Layer
 
+![equation](https://latex.codecogs.com/svg.latex?y%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7DG%28x%29_%7Bi%7DE_%7Bi%7D%28x%29)
+
 ### 2.1 Gating Network
 
 ## 3. Addressing Performance Challenges
