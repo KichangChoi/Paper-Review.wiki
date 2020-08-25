@@ -23,6 +23,10 @@ Softmax Gating:
 
 Noisy Top-K Gating:
 
+![equation](https://latex.codecogs.com/svg.latex?G%28x%29%3DSoftmax%28KeepTopK%28H%28x%29%2Ck%29%29)
+![equation](https://latex.codecogs.com/svg.latex?H%28x%29_%7Bi%7D%3D%28x%5Ccdot%20W_%7Bg%7D%29_%7Bi%7D&plus;StandardNormal%28%29%5Ccdot%20Softplus%28%28x%5Ccdot%20W_%7Bnoise%7D%29_%7Bi%7D%29)
+![equation](https://latex.codecogs.com/svg.latex?KeepTopK%28v%2Ck%29_%7Bi%7D%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20v_%7Bi%7D%20%26%20%5Ctextrm%7Bif%20v%20is%20in%20the%20top%20k%20elements%20of%20v.%7D%5C%5C%20-%5Cinfty%20%26%20%5Ctextrm%7Botherwise.%7D%20%5Cend%7Bmatrix%7D%5Cright.)
+
 Training the Gating Network:
 
 ## 3. Addressing Performance Challenges
@@ -32,6 +36,10 @@ Training the Gating Network:
 ### 3.2 Network Bandwidth
 
 ## 4. Balancing Expert Utilization
+
+![equation](https://latex.codecogs.com/svg.latex?Importance%28X%29%3D%5Csum_%7Bx%5Cin%20X%7DG%28x%29)
+![equation](https://latex.codecogs.com/svg.latex?L_%7Bimportance%7D%28X%29%3Dw_%7Bimportance%7D%5Ccdot%20CV%28Importance%28X%29%29%5E%7B2%7D)
+
 
 ## 5. Experiments
 
