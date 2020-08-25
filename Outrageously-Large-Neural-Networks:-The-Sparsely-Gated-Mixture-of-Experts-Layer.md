@@ -18,6 +18,13 @@ Training Data가 커짐에 따라 Capacity가 높은 Deep Learning 모델들이 
 
 ### 2.1 Gating Network
 
+Softmax Gating:
+![equation](https://latex.codecogs.com/svg.latex?G_%7B%5Csigma%20%7D%28x%29%3DSoftmax%28x%5Ccdot%20W_%7Bg%7D%29)
+
+Noisy Top-K Gating:
+
+Training the Gating Network:
+
 ## 3. Addressing Performance Challenges
 
 ### 3.1 The Shrinking Batch Problem
