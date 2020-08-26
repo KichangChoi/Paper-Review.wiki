@@ -33,9 +33,12 @@ MoE 레이어는 n개의 expert networks(E1, ... ,En)로 구성됨. gating netwo
 ### 2.1 Gating Network
 
 Softmax Gating:
+일반적인 non-sparse gate(Jordan & Jacobs, 1994)모델은 아래와 같이 softmax를 사용하는 방법
+
 ![equation](https://latex.codecogs.com/svg.latex?G_%7B%5Csigma%20%7D%28x%29%3DSoftmax%28x%5Ccdot%20W_%7Bg%7D%29)
 
 Noisy Top-K Gating:
+여기서는 기존 softmax gate에 sparsity와 noise를 추가하는 방법을 제안함. 가우시안 noise를 텀에 추가하고 top K개의 값에만 적용함. 나머지에는 게이트 value를 0으로 한다. 이후 top K개의 expert 결과는 기존과 동일하게 softmax를 적용함
 
 ![equation](https://latex.codecogs.com/svg.latex?G%28x%29%3DSoftmax%28KeepTopK%28H%28x%29%2Ck%29%29)
 
@@ -43,8 +46,6 @@ Noisy Top-K Gating:
 ![equation](https://latex.codecogs.com/svg.latex?H%28x%29_%7Bi%7D%3D%28x%5Ccdot%20W_%7Bg%7D%29_%7Bi%7D&plus;StandardNormal%28%29%5Ccdot%20Softplus%28%28x%5Ccdot%20W_%7Bnoise%7D%29_%7Bi%7D%29)
 
 ![equation](https://latex.codecogs.com/svg.latex?KeepTopK%28v%2Ck%29_%7Bi%7D%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20v_%7Bi%7D%20%26%20%5Ctextrm%7Bif%20v%20is%20in%20the%20top%20k%20elements%20of%20v.%7D%5C%5C%20-%5Cinfty%20%26%20%5Ctextrm%7Botherwise.%7D%20%5Cend%7Bmatrix%7D%5Cright.)
-
-Training the Gating Network:
 
 ## 3. Addressing Performance Challenges
 
