@@ -1,6 +1,7 @@
 ## 1. Introduction And Related Work
 
 ### 1.1 Conditionnal Computation
+
 트레이닝 데이터와 모델 크기의 양적 확장은 딥러닝이 성공하는 과정에서의 핵심이었다. 데이터 셋이 충분하게 커지고 neural network의 파라미터가 증가함으로써 다양한 도메인에서의 모델의 예측 정확도가 만족할 만큼 상승할 수 있었다. 과거의 딥러닝 모델은 모든 학습 셋으로 부터 파라미터 피팅이 이루어지므로 모델 사이즈와 학습 데이터가 엄청나게 커진 현재 상황에서는 학습에 소모되는 비용을 고려하지 않을 수 없음
 그러므로 conditional computation이 딥러닝에 도입되는 연구가 진행 되었고 gate를 딥러닝에 추가함으로서 binary 혹은 sparse한 성질을 모델에 적용하였음
 아래 아이디어를 본 논문에 적용하였음
@@ -18,7 +19,12 @@ Training Data가 커짐에 따라 Capacity가 높은 Deep Learning 모델들이 
 
 ### 1.2 Our Approach: The Sparsely-Gated Mixture-of-Experts Layer
 
+본 논문에서는 sparsely gated Mixture-of Experts Layer를 제안함. 기존 여러개의 experts를 늘어붙인 MoE모델에서 이를 gate를 추가하여 sparse combination experts만 데이터에 관여할 수 있게 함. 여기서는 언어모델과 기계번역에 적용해봄으로서 학습에 적용되는 비용을 줄임을 보여준다.(학습데이터가 많기 때문에 사용한듯)
+
 ### 1.3 Related Work on Mixture of Experts
+
+기존 MoE 모델은 20여년 전에 소개된 모델(Jacobs et al., 1991; Jordan & Jacobs, 1994)이며 2000년대 이후부터 expert 활발하게 여러가지 버전의 MoE연구가 진행됨.
+그중에서도 2013년의 연구(Eigen et al. 2013)를 바탕으로 진행하였음. two stacked MoE 모델에 gating을 적용함
 
 ## 2. The Structure of The Mixture of Experts Layer
 
