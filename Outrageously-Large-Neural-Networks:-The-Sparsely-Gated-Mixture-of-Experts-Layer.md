@@ -24,7 +24,11 @@
 
 ## 2. The Structure of The Mixture of Experts Layer
 
+MoE 레이어는 n개의 expert networks(E1, ... ,En)로 구성됨. gating network G를 앞에 추가함으로서 결과는 sparse n차원 벡터가 됨. MoE 모듈은 아래와 같다.
+
 ![equation](https://latex.codecogs.com/svg.latex?y%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7DG%28x%29_%7Bi%7DE_%7Bi%7D%28x%29)
+
+게이트가 0인 경우 E를 계산할 필요가 없음. 본 실험에서는 수천개의 experts를 사용하였는데, 매 학습데이터 마다 아주 적은 수의 experts 파라미터만 업데이트하게 됨. experts의 수가 엄청 많은 모델을 적용할 경우 계층 구조로 모델링하였음. Appendix B에 상세하게 소개함
 
 ### 2.1 Gating Network
 
