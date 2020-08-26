@@ -11,10 +11,6 @@
 * loss 텀은 매 학습 데이터마다 모델에 반영되어야함. model quality와 load balancing과 직결되는 이슈임
 * 모델 capacity를 향상함으로서 엄청나게 많은 학습 데이터를 사용하는데에 오는 부담이 큰데, conditional하므로 상대적으로 부담이 줄어 들 수 있음
 
-Training Data가 커짐에 따라 Capacity가 높은 Deep Learning 모델들이 성공한 것은 사실입니다. 그런데, 계속해서 Data를 키운다면, Model Capacity(Parameters) 도 같이 키워줘야하므로, 쉽게 생각하면 이 부분에 대한 고민이 필요하다는 것입니다.
-
-기존 연구들에서, Example 별로 네트워크의 특정 부분만 사용하여 효율을 높이도록 하는 연구가 있었는데, 여기에서 아이디어를 가져왔습니다.
-
 ![equation](http://openresearch.ai/uploads/default/original/1X/e5506ab7448eef782aea6d329effcb54687eaedf.png)
 
 ### 1.2 Our Approach: The Sparsely-Gated Mixture-of-Experts Layer
