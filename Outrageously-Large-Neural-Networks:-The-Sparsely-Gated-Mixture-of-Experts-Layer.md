@@ -1,6 +1,14 @@
 ## 1. Introduction And Related Work
 
 ### 1.1 Conditionnal Computation
+트레이닝 데이터와 모델 크기의 양적 확장은 딥러닝이 성공하는 과정에서의 핵심이었다. 데이터 셋이 충분하게 커지고 neural network의 파라미터가 증가함으로써 다양한 도메인에서의 모델의 예측 정확도가 만족할 만큼 상승할 수 있었다. 과거의 딥러닝 모델은 모든 학습 셋으로 부터 파라미터 피팅이 이루어지므로 모델 사이즈와 학습 데이터가 엄청나게 커진 현재 상황에서는 학습에 소모되는 비용을 고려하지 않을 수 없음
+그러므로 conditional computation이 딥러닝에 도입되는 연구가 진행 되었고 gate를 딥러닝에 추가함으로서 binary 혹은 sparse한 성질을 모델에 적용하였음
+아래 아이디어를 본 논문에 적용하였음
+* GPU는 단순 연산에 매우 강한 모습을 보임. gate를 추가한 모델은 여기에 적합하다
+* batch size가 클수록 성능이 낮아짐. 파라미터를 업데이트하는 비용이 기하급수적으로 커지기 때문이다. conditional computation은 batch size를 줄이는 효과를 가져옴
+* 네트워크가 병목 되는 부분이 되곤 하는데, conditional 모델을 적용하면 네트워크 부하를 줄이는 효과를 보임
+* loss 텀은 매 학습 데이터마다 모델에 반영되어야함. model quality와 load balancing과 직결되는 이슈임
+* 모델 capacity를 향상함으로서 엄청나게 많은 학습 데이터를 사용하는데에 오는 부담이 큰데, conditional하므로 상대적으로 부담이 줄어 들 수 있음
 
 Training Data가 커짐에 따라 Capacity가 높은 Deep Learning 모델들이 성공한 것은 사실입니다. 그런데, 계속해서 Data를 키운다면, Model Capacity(Parameters) 도 같이 키워줘야하므로, 쉽게 생각하면 이 부분에 대한 고민이 필요하다는 것입니다.
 
