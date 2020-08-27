@@ -49,31 +49,48 @@ Noisy Top-K Gating:
 
 ## 3. Addressing Performance Challenges
 
+요즘의 컴퓨팅 장비들은(GPU)는 batch size가 큰 데이터도 다룰수 있기 때문에 너무 많은 데이터 분할은 overhead가 될 수 있음. gating value k가 experts의 수 n보다 훨씬 작기 때문에 batch size b보다 훨씬 작은수의 bacth size로 학습된다. 이렇게 되면 비효율적이므로 batch를 가능한 크게 함으로서 이를 해소하고자 한다. batch size는 메모리에 영향을 받으므로 아래 테크닉으로 이를 해소함
+
+
 ### 3.1 The Shrinking Batch Problem
 Mixing Data Parallelism and Model Parallelism
 
+논문에서는 distributed node 모델 기법을 제안하고 있음. MoE layer 카피를 여러개 만들어 다른 노드로 분산 시키고 MoE layer 외의 다른 부분은 shared 카피를 진행함. 모델이 d device에 분산되어 있고, 각각의 디바이스로 b batch size를 처리할 수 있을때, 각각의 experts는 kdb/n 배치 사이즈를 처리하게 됨. 충분히 큰 d를 세팅하면 batch size를 충분히 크게 할 수 있음
+
 Taking Advantage of Convolutionality
+
+언어모델에서는 이전 시간의 학습이 끝나기를 기다리는 과정이 있기 때문에(gate로 인해) 여러 시간의 누적치를 한번에 큰 사이즈의 batch로 학습하는 효과를 얻을 수 있음. 결과적으로는 MoE학습시에 batch size가 더 커지는 효과를 얻을 수 있음
 
 Increasing Batch Size for a Recurrent MoE
 
-
-### 3.2 Network Bandwidth
+MoE의 recurrently한 성질 덕분에 LSTM이나 다른 RNN 모델 노드를 MoE로 대신 사용할 수 있게됨. 이는 batch size를 효율적으로 늘릴 수 있는 효과를 얻게되어 더욱 효율적인 학습이 가능해진다.
 
 ## 4. Balancing Expert Utilization
+
+아주 소수의 Expert들에만 weight가 몰리는 현상이 있고, 학습 과정에서 초반에 gating이 열린 expert들이 더 빠르게 학습되는 문제점이 발생할 수 있음. 따라서 추가적인 loss를 넣어 밸런싱을 하는 방법을 사용함. 이에 대한 수식은 아래와 같다.
 
 ![equation](https://latex.codecogs.com/svg.latex?Importance%28X%29%3D%5Csum_%7Bx%5Cin%20X%7DG%28x%29)
 ![equation](https://latex.codecogs.com/svg.latex?L_%7Bimportance%7D%28X%29%3Dw_%7Bimportance%7D%5Ccdot%20CV%28Importance%28X%29%29%5E%7B2%7D)
 
+CV는 Coefficient Variantion이고 각 Expert들이 유사한 수준으로 Weight를 갖도록 밸런싱해주는 역할을 함. 적은 example에 큰 weight를 갖는 것과 많은 example에 작은 weight를 갖는 것은 큰 차이가 없으므로 텀을 추가하는 방법을 사용
 
 ## 5. Experiments
 
 ### 5.1 1Billion Word Language Modeling Benchmark
+뉴스 기사에서 추출한 10억개 word셋(Chelba et al., 2013)
+기존 LSTM layer가 좋은 성능을 보였으며 MoE layer로 대체하여 실험
+동일한 수준의 학습을 진행했을때, perplexity가 LSTM 대비 10이상 작아졌음
+
+![equation](http://openresearch.ai/uploads/default/original/1X/7cc198c650d6fcd194fb7b82493e7dc472b69bb1.png)
+
+아래 표를 보면 perplexity도 좋아지고 학습 효율도 크게 향상된 것을 확인 할 수 있음. Expert의 수가 늘어날 수록 Perplexity가 좋아지고, 파라미터의 수는 기존 LSTM 보다 엄청나게 증가하지만, operation수는 비슷한 수준으로 유지되는 것을 확인 할 수 있음. sparsity가 높게 모델을 설정했기 때문..
+
+![equation](http://openresearch.ai/uploads/default/original/1X/7296bbdfe55bac7ad41b5914bcb7f492a81167e7.png)
 
 ### 5.2 100Billion Word Google News Corpus
-
 ### 5.3 Machine Translation (Single Language Pair)
-
 ### 5.4 Multilingual Machine Translation
 
 ## 6. Conclusion
 
+deep neural network에 conditional을 효과적으로 추가한 기법임. 알고리즘에 엔지니어링 솔루션(메모리 분산같은..)도 같이 제시해주었음. training data가 너무나 많은 언어 모델에 적합한 방법으로 보인다. 데이터 셋을 왕창 늘려고 부담없이 모델 사이즈를 늘릴 수 있는 큰 장점이 있음
