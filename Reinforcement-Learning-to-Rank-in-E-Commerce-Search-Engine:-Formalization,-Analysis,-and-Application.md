@@ -2,9 +2,60 @@ paper link : https://arxiv.org/pdf/1803.00710.pdf
 
 ## 1. Introduction
 
+Amazon, eBay, TaoBao 같은 이커머스 공룡들을 서비스하기 위해선 stable, fascinating한 방법이 필요하다. 이커머스 서비스에서 상품 검색은 플랫폼의 토대가 되는 중요한 부분이며 상품에 대한 정보까지 함께 제공하는 창이다. 
+여기서는 대규모 아이템에 대한 랭킹 시스템에 초점을 맞춘다. 일반적으로 검색 엔진은 몇가지 단계를 거쳐 아이템에 대한 스코어링을 진행하는데 그 단계는 아래와 같다.
+(1) 유저가 검색 창에 쿼리를 입력
+(2) 검색 엔진은 쿼리와 연관이 있는 아이템에 대한 랭킹을 매기고 top K개의 아이템을 보여준다.
+(3) 유저는 아이템을 선택하거나 페이지를 넘기거나 하는 액션을 수행한다.
+(4) 페이지를 넘길 경우, 검색 엔진은 남은 아이템에서 rerank를 수행하여 top K개의 아이템을 보여준다.
+
+위 4단계는 유저가 물건을 사는동안 반복되며, 완전히 나가 세션을 종료할때 까지 지속됨. 
+검색 세션은 유저의 취향에 맞는 아이템을 유저에게 보여주어야 하며 이를 위해 기존 machine learning과 information retrieval의 결합이 연구 되고 있음. learning to rank(LTR) 이라고 지칭하며, 랭킹 함수는 데이터를 통해 학습된다.
+
+논문에서는 sequential한 랭킹 상황에 대해서 강화학습을 적용한 랭킹 정책을 제안함.
+* search session markov decision process(이후 SSMDP)를 정의했으며 이를 통해 다중 단계 랭킹 문제를 해결하였음.  * 여기서는 강화학습을 통해 학습된 process를 제공하는 것이 session내에서 연관이 있음을 증명하였음
+* Deterministic Policy Gradient with Full Backup Estimation(DPG-FBE)를 제안하며 이는 reward의 과한 분산과 unbalcing을 제어하는데 사용됨
+* 이 모델은 online LTR 대비 40%의 성능 향상을 보이며 30%의 시뮬레이션 상 매출 신장을 보였음
+
 ## 2. Backgrounnd
 
 ## 3. Problem Formulation
+
+검색 결과 페이지는 유저 요청에 의해 노출 되고 이를 제공한 랭킹 액션은 multi-step decision-making 문제로 정의할 수 있음. 유저가 쿼리를 입력하고 검색 결과가 노출되고, 다음 페이지를 확인하고 n번째 페이지까지 이런 액션을 반복하며 이후 물건을 구입하거나 세션을 종료하는 액션이 반복됨. 이런 액션을 각각 하나의 state로 정의 할 수 있음
+
+### 3.1 search session modeling
+MDP로 랭킹 문제를 정의하기 이전에 유저 환경에 대한 정보를 정의하여 이후 MDP 상에서 state와 state간의 전이에 대한 기저로 활용함
+
+**Definition 3.1 (노출된 K개의 아이템에 대한 정의)**
+k 번째 위치한 아이템을 Ik라 하면 k' >= k일 때 f(ik) > f(ik')
+
+**Definition 3.2 (노출된 페이지에 대한 정의)**
+세션 내 sequence를 t라 할때 t번째 노출된 페이지는 pt
+t=0, D0=D 이며, t >= 1 이면 Dt = Dt-1 \ pt
+
+**Definition 3.3 (노출된 페이지 히스토리에 대한 정의)**
+q를 검색어라고 하자. 
+최초의 page history h0 = q 이다.
+t >= 1이면 ht = h t-1 u { pt }
+
+**Definition 3.4 (아이템 구매 확률에 대한 정의)**
+어떤 t 시점의 페이지 히스토리 ht 일때, b(ht)를 ht의 탐색이후에 아이템을 구입할 확률이라 하자.
+
+**Definition 3.5 (세션 종료 확률에 대한 정의)**
+어떤 t 시점의 페이지 히스토리 ht 일때, l(ht)를 ht의 탐색이후에 세션을 종료할 확률이라 하자.
+
+**Definition 3.6 (검색 세션 탐색을 계속 이어갈 확률)**
+어떤 t 시점의 페이지 히스토리 ht 일때, c(ht)를 ht의 탐색이후에 세션을 종료할 확률이라 하자.
+
+page history h이후에 c(h) = 1 - b(h) - l(h) 이다. 최초에 검색 화면에 진입하는 시점 h0에서의 c(h0) = 1임
+
+
+### 3.2 search session MDP
+3.1에서 정의한 것들을 바탕으로 MDP를 정의할 수 있음. 이를 SSMDP라 칭함.
+
+**Definition 3.7 (SSMDP)**
+q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다. 
+
 
 ## 4. Analysis of SSMDP
 
