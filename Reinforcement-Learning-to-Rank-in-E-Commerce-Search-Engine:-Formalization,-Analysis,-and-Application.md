@@ -13,7 +13,8 @@ Amazon, eBay, TaoBao 같은 이커머스 공룡들을 서비스하기 위해선 
 검색 세션은 유저의 취향에 맞는 아이템을 유저에게 보여주어야 하며 이를 위해 기존 machine learning과 information retrieval의 결합이 연구 되고 있음. learning to rank(LTR) 이라고 지칭하며, 랭킹 함수는 데이터를 통해 학습된다.
 
 논문에서는 sequential한 랭킹 상황에 대해서 강화학습을 적용한 랭킹 정책을 제안함.
-* search session markov decision process(이후 SSMDP)를 정의했으며 이를 통해 다중 단계 랭킹 문제를 해결하였음.  * 여기서는 강화학습을 통해 학습된 process를 제공하는 것이 session내에서 연관이 있음을 증명하였음
+* search session markov decision process(이후 SSMDP)를 정의했으며 이를 통해 다중 단계 랭킹 문제를 해결하였음.  
+* 여기서는 강화학습을 통해 학습된 process를 제공하는 것이 session내에서 연관이 있음을 증명하였음
 * Deterministic Policy Gradient with Full Backup Estimation(DPG-FBE)를 제안하며 이는 reward의 과한 분산과 unbalcing을 제어하는데 사용됨
 * 이 모델은 online LTR 대비 40%의 성능 향상을 보이며 30%의 시뮬레이션 상 매출 신장을 보였음
 
