@@ -1,3 +1,5 @@
+paper link : https://arxiv.org/pdf/1701.06538.pdf
+
 ## 1. Introduction And Related Work
 
 ### 1.1 Conditionnal Computation
