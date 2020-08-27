@@ -1,4 +1,4 @@
-paper_link : https://arxiv.org/abs/1606.07792
+paper link : https://arxiv.org/abs/1606.07792
 
 
 ## Introduction
