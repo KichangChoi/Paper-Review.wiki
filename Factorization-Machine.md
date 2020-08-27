@@ -1,4 +1,4 @@
-paper_link : ( https://www.csie.ntu.edu.tw/~b97053/paper/Rendle2010FM.pdf )
+paper link : https://www.csie.ntu.edu.tw/~b97053/paper/Rendle2010FM.pdf
 
 ## Introduction
 SVM은 머신러닝과 데이터마이닝 분야에서 인기있는 모델 중 하나이다. 그럼에도 CF와 같은 세팅에서 SVM은 중요한 모델이 아니었다. 기존 matrix factorization을 사용한 모델들이 최고의 성능을 내었다. 여기서 SVM이 Sparse한 데이터에서 non-linear상의 Hyperplane을 학습 할 수 없는지 본다.
