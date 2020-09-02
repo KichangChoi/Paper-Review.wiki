@@ -75,6 +75,17 @@ q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다.
 
 ## 5. Algorithm
 
+![equation](https://latex.codecogs.com/svg.latex?J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20R%28%5Ctau%20%29%20%5Cright%20%5C%7D%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT-1%7D%20r_%7Bt%7D%5Cright%20%5C%7D%2C)
+
+![equation](https://latex.codecogs.com/svg.latex?%5Cbigtriangledown_%7B%5Ctheta%20%7D%20J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT-1%7D%20%5Cbigtriangledown_%7B%5Ctheta%20%7Dlog%5Cpi%20_%7B%5Ctheta%20%7D%28s_%7Bt%7D%2Ca_%7Bt%7D%29R_%7Bt%7D%5E%7BT%7D%28%5Ctau%20%29%20%5Cright%20%5C%7D%2C)
+
+![equation](https://latex.codecogs.com/svg.latex?%5Cbigtriangledown_%7B%5Ctheta%20%7D%20J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT%7D%20%5Cbigtriangledown_%7B%5Ctheta%20%7Dlog%5Cpi%20_%7B%5Ctheta%20%7D%28s_%7Bt%7D%2Ca_%7Bt%7D%29Q%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28s_%7Bt%7D%2Ca_%7Bt%7D%29%20%5Cright%20%5C%7D%2C)
+
+![equation](https://latex.codecogs.com/svg.latex?%5Cbigtriangledown_%7B%5Ctheta%20%7D%20J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT-1%7D%20%5Cbigtriangledown_%7B%5Ctheta%20%7D%5Cpi%20_%7B%5Ctheta%20%7D%28s_%7Bt%7D%29%5Cbigtriangledown_%7Ba%7DQ%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28s_%7Bt%7D%2Ca%29%7C_%7Ba%3D%5Cpi_%7B%5Ctheta%7D%28s_%7Bt%7D%29%7D%20%5Cright%20%5C%7D%2C)
+
+
+
+
 ## 6. Experiments
 
 ## 7. Conclusions
