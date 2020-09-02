@@ -63,6 +63,8 @@ q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다.
 
 ## 4. Analysis of SSMDP
 
+![equation](https://latex.codecogs.com/svg.latex?Pr%28s_%7Bt%7D%7Cs_%7B0%7D%2Ca_%7B0%7D%2Cs_%7B1%7D%2Ca_%7B1%7D%2C...%2Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%5C%5C%20%3DPr%28s_%7Bt%7D%7CC%28h_%7B0%7D%29%2Ca_%7B0%7D%2CC%28h_%7B1%7D%29%2Ca_%7B1%7D%2C...%2CC%28h_%7Bt-1%7D%29%2Ca_%7Bt-1%7D%29%5C%5C%20%3DPr%28s_%7Bt%7D%7Ch_%7B1%7D%2Ch_%7B2%7D%2C...%2Ch_%7Bt-1%7D%2CC%28h_%7Bt-1%7D%29%2Ca_%7Bt-1%7D%29%5C%5C%20%3DPr%28s_%7Bt%7D%7Ch_%7Bt-1%7D%2CC%28h_%7Bt-1%7D%29%2Ca_%7Bt-1%7D%29%5C%5C%20%3DPr%28s_%7Bt%7D%7CC%28h_%7Bt-1%7D%29%2Ca_%7Bt-1%7D%29%5C%5C%20%3DPr%28s_%7Bt%7D%7Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29)
+
 ## 5. Algorithm
 
 ## 6. Experiments
