@@ -73,6 +73,9 @@ q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다.
 
 ![equation](https://latex.codecogs.com/svg.latex?R%28C%28h_%7Bt%7D%29%2Ca%2C%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20m%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%20%3D%20B%28h_%7Bt&plus;1%7D%29%2C%5C%5C%200%20%26%20%5Ctextrm%7Botherwise%2C%7D%20%5Cend%7Bmatrix%7D%5Cright.)
 
+![equation](https://latex.codecogs.com/svg.latex?V_%7B%5Cgamma%20%7D%5E%7B%5Cpi%20%7D%28C_%7Bt%7D%5E%7B%5Cpi%20%7D%29%3DE%5E%7B%5Cpi%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bk%3D1%7D%5E%7BT-t%7D%5Cgamma%20%5E%7Bk-1%7Dr_%7Bt&plus;k%7D%7CC_%7Bt%7D%5E%7B%5Cpi%20%7D%20%5Cright%20%5C%7D%5C%5C%20%3DE%5E%7B%5Cpi%20%7D%5Cleft%20%5C%7B%20r_%7Bt&plus;1%7D%20&plus;%20%5Cgamma%20r_%7Bt&plus;2%7D%20&plus;%20%5Ccdots%20&plus;%20%5Cgamma%20%5E%7BT-t-1%7Dr_%7BT%7D%7CC_%7Bt%7D%5E%7B%5Cpi%20%7D%20%5Cright%20%5C%7D)
+
+
 ## 5. Algorithm
 
 ![equation](https://latex.codecogs.com/svg.latex?J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20R%28%5Ctau%20%29%20%5Cright%20%5C%7D%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT-1%7D%20r_%7Bt%7D%5Cright%20%5C%7D%2C)
