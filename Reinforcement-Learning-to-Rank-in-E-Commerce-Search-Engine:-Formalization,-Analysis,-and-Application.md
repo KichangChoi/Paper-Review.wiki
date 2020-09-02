@@ -58,6 +58,8 @@ page history h이후에 c(h) = 1 - b(h) - l(h) 이다. 최초에 검색 화면�
 **Definition 3.7 (SSMDP)**
 q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다. 
 
+![equation](https://latex.codecogs.com/svg.latex?P%28C%28h_%7Bt%7D%29%2C%20a%2C%20%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20b%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%3DB%28h_%7Bt&plus;1%7D%29%5C%5C%20l%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%3DL%28h_%7Bt&plus;1%7D%29%5C%5C%20c%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%3DC%28h_%7Bt&plus;1%7D%29%5C%5C%200%20%26%20%5Ctextrm%7Botherwise.%7D%20%5Cend%7Bmatrix%7D%5Cright.)
+
 
 ## 4. Analysis of SSMDP
 
