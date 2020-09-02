@@ -100,9 +100,9 @@ q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다.
 ![equation](https://latex.codecogs.com/svg.latex?Q%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28s%2Ca%29%3Db%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29%5Cmax_%7B%7Ba%7D%27%7DQ%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28C%28%7Bh%7D%27%29%2C%7Ba%7D%27%29%29%2C)
 
 
-![equation](https://latex.codecogs.com/svg.latex?%5Ctext%7BMSE%7D%28w%29%20%3D%20%5Cleft%20%5C%7C%20Q%5E%7Bw%7D%20-%20Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%20%5Cright%20%5C%7C%5E%7B2%7D%20%3D%20%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28Q%5E%7Bw%7D%28s%2Ca%29%20-%20Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%28s%2Ca%29%5E%7B2%7D%29.)
+![equation](https://latex.codecogs.com/svg.latex?%5Ctext%7BMSE%7D%28w%29%20%3D%20%5Cleft%20%5C%7C%20Q%5E%7Bw%7D%20-%20Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%20%5Cright%20%5C%7C%5E%7B2%7D%20%3D%20%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28Q%5E%7Bw%7D%28s%2Ca%29%20-%20Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%28s%2Ca%29%5E%7B2%7D%29)
 
-![equation](https://latex.codecogs.com/svg.latex?%5Ctriangledown%20_%7Bw%7D%5Ctext%7BMSE%7D%28w%29%20%3D%20%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%28s%2Ca%29%20-%20Q%5E%7Bw%7D%28s%2Ca%29%29%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29.)
+![equation](https://latex.codecogs.com/svg.latex?%5Ctriangledown%20_%7Bw%7D%5Ctext%7BMSE%7D%28w%29%20%3D%20%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%28s%2Ca%29%20-%20Q%5E%7Bw%7D%28s%2Ca%29%29%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29)
 
 ![equation](https://latex.codecogs.com/svg.latex?%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28b%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29%5Cmax_%7B%7Ba%7D%27%7DQ%5E%7Bw%7D%28%7Bs%7D%27%2C%7Ba%7D%27%29-Q%5E%7Bw%7D%28s%2Ca%29%29%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29)
 
