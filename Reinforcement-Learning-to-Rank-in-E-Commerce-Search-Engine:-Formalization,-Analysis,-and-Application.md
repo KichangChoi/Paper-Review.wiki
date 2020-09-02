@@ -83,6 +83,10 @@ q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다.
 
 ![equation](https://latex.codecogs.com/svg.latex?%5Cbigtriangledown_%7B%5Ctheta%20%7D%20J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT-1%7D%20%5Cbigtriangledown_%7B%5Ctheta%20%7D%5Cpi%20_%7B%5Ctheta%20%7D%28s_%7Bt%7D%29%5Cbigtriangledown_%7Ba%7DQ%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28s_%7Bt%7D%2Ca%29%7C_%7Ba%3D%5Cpi_%7B%5Ctheta%7D%28s_%7Bt%7D%29%7D%20%5Cright%20%5C%7D%2C)
 
+![equation](https://latex.codecogs.com/svg.latex?%5Cbigtriangledown_%7B%5Ctheta%20%7D%20J%28%5Ctheta%20%29%3DE_%7B%5Ctau%20%5Csim%20%5Crho%20%5Ctheta%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bt%3D0%7D%5E%7BT-1%7D%20%5Cbigtriangledown_%7B%5Ctheta%20%7D%5Cpi%20_%7B%5Ctheta%20%7D%28s_%7Bt%7D%29%5Cbigtriangledown_%7Ba%7DQ%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28s_%7Bt%7D%2Ca%29%7C_%7Ba%3D%5Cpi_%7B%5Ctheta%7D%28s_%7Bt%7D%29%7D%20%5Cright%20%5C%7D%2C)
+
+![equation](https://latex.codecogs.com/svg.latex?Q%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28s%2Ca%29%3Db%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29%5Cmax_%7B%7Ba%7D%27%7DQ%5E%7B%5Cpi_%7B%5Ctheta%7D%7D%28C%28%7Bh%7D%27%29%2C%7Ba%7D%27%29%29%2C)
+
 
 
 
