@@ -91,7 +91,7 @@ L_K(D_t'-1, a_t'-1)은 액션에 의한 top K 아이템 리스트이며 위 수�
 
 온라인 LTR 도메인에서 유저 클릭을 일반적으로 reward로 설정하는 경우가 많음. 하지만 E-commerce의 특성상 유저 클릭보다 실제 구매까지 검색 세션이 이어지는지를 더 중요한 reward로 보았다. 유저가 h_t+1에서 물건을 구매할 확률 b(h_t+1)을 정의하고 이때 기대 구매 가격을 m(h_t+1)로 정의하여 이를 reward로 정의함. 아래 수식과 같다.
 
-![equation](https://latex.codecogs.com/svg.latex?R%28C%28h_%7Bt%7D%29%2Ca%2C%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20m%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%20%3D%20B%28h_%7Bt&plus;1%7D%29%2C%5C%5C%200%20%26%20%5Ctextrm%7Botherwise%2C%7D%20%5Cend%7Bmatrix%7D%5Cright)
+![equation](https://latex.codecogs.com/svg.latex?R%28C%28h_%7Bt%7D%29%2Ca%2C%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20m%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%20%3D%20B%28h_%7Bt&plus;1%7D%29%2C%5C%5C%200%20%26%20%5Ctextrm%7Botherwise%2C%7D%20%5Cend%7Bmatrix%7D%5Cright.)
 
 ### 4.3 Discount Rate
 discount rate는 agent의 목적함수에서 미래 reward의 중요도를 정의하는 MDP에서 중요한 파라미터이다.
@@ -128,7 +128,7 @@ long-time 누적 reward를 최대화하는 목적함수는 discount rate의 적�
 
 ![equation](https://latex.codecogs.com/svg.latex?%5Ctriangledown%20_%7Bw%7D%5Ctext%7BMSE%7D%28w%29%20%3D%20%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28Q%5E%7B%5Cpi%20_%7B%5Ctheta%7D%7D%28s%2Ca%29%20-%20Q%5E%7Bw%7D%28s%2Ca%29%29%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29)
 
-![equation](https://latex.codecogs.com/svg.latex?%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28b%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29%5Cmax_%7B%7Ba%7D%27%7DQ%5E%7Bw%7D%28%7Bs%7D%27%2C%7Ba%7D%27%29-Q%5E%7Bw%7D%28s%2Ca%29%29%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29)
+![equation](https://latex.codecogs.com/svg.latex?%5Csum%20_%7Bs%5Cin%20S%7D%5Csum%20_%7Ba%5Cin%20A%7D%28b%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29%5Cmax_%7B%7Ba%7D%27%7DQ%5E%7Bw%7D%28%7Bs%7D%27%2C%7Ba%7D%27%29-Q%5E%7Bw%7D%28s%2Ca%29%29%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29.)
 
 ![equation](https://latex.codecogs.com/svg.latex?%5Ctriangle%20w%20%5Cleftarrow%20a_%7Bw%7D%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29%28b%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29Q%5E%7Bw%7D%28%7Bs%7D%27%2C%7Ba%7D%27%29-Q%5E%7Bw%7D%28s%2Ca%29%29)
 
