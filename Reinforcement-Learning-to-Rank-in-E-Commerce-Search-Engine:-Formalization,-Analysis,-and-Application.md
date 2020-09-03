@@ -57,21 +57,45 @@ page history h이후에 c(h) = 1 - b(h) - l(h) 이다. 최초에 검색 화면�
 
 **Definition 3.7 (SSMDP)**
 q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다. 
+search session MDP를 아래 튜플과 같이 정의 한다. 
+M = <T, H, S, A, R, P >
+T는 D의 카디널리티 / K의 올림으로 search session의 maximal decision step이 됨
+H는 모든 아이템 히스토리 셋
+S는 state space셋
+A는 액션이며 모든 랭킹 함수를 포함한다.
+R은 reward 함수
+P는 state를 변환하는 함수이며 0 or 1을 원소로 가진다.
+현재의 state C(h_t)에서 a 액션이 발생한 이후 state s' 에 대한 변환 함수 P는 아래와 같다.
 
 ![equation](https://latex.codecogs.com/svg.latex?P%28C%28h_%7Bt%7D%29%2C%20a%2C%20%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20b%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%3DB%28h_%7Bt&plus;1%7D%29%5C%5C%20l%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%3DL%28h_%7Bt&plus;1%7D%29%5C%5C%20c%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%3DC%28h_%7Bt&plus;1%7D%29%5C%5C%200%20%26%20%5Ctextrm%7Botherwise.%7D%20%5Cend%7Bmatrix%7D%5Cright.)
 
 
 ## 4. Analysis of SSMDP
 
-![equation](https://latex.codecogs.com/svg.latex?Pr%28s_%7Bt%7D%7Cs_%7B0%7D%2Ca_%7B0%7D%2Cs_%7B1%7D%2Ca_%7B1%7D%2C...%2Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%3DPr%28s_%7Bt%7D%7Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29)
+### 4.1 Markov property
+
+마르코프 성질은 현재의 state가 과거의 모든 관련 정보를 유지하며 가지고 있을 수 있다는 것이다. s_t t번째 state는 그 이전 state과 action들에 대한 경험적 정보들이 누적된 결과이며 아래와 같이 표현 할 수 있음
 
 ![equation](https://latex.codecogs.com/svg.latex?Pr%28s_%7Bt%7D%7Cs_%7B0%7D%2Ca_%7B0%7D%2Cs_%7B1%7D%2Ca_%7B1%7D%2C...%2Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%3DPr%28s_%7Bt%7D%7Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29)
+
+
+이는 과거 전체의 sequence에 대한 계산은 필요 없고 t-1 번째 바로 이전 단계에 대한 정보만 유지하면 됨을 보여줌. 이제 SSMDP에 대한 마르코프 성질을 동일하게 정의할 수 있음. s_t' = C(h(t'))이므로 변환하고, t' 스텝에서의 history h_t'는 아래와 같이 표현 할 수 있음
 
 ![equation](https://latex.codecogs.com/svg.latex?h_%7B%7Bt%7D%27%7D%3D%28h_%7B%7Bt%7D%27-1%7D%2C%5Cpounds_%7BK%7D%28D_%7B%7Bt%7D%27-1%7D%2C%20a_%7B%7Bt%7D%27-1%7D%29%29)
 
+L_K(D_t'-1, a_t'-1)은 액션에 의한 top K 아이템 리스트이며 위 수식에 의해 C(h_t'-1), a_t'-1의 결과와 히스토리 h_t'가 동일하다고 볼 수 있다. 따라서 SSMDP 성질을 정리하면 아래와 같음
+
 ![equation](https://latex.codecogs.com/svg.latex?%5Cbegin%7Balign*%7D%20%26%20Pr%28s_%7Bt%7D%7Cs_%7B0%7D%2Ca_%7B0%7D%2Cs_%7B1%7D%2Ca_%7B1%7D%2C...%2Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%20%5C%5C%20%3D%20%26%20Pr%28s_%7Bt%7D%7Cs_%7B0%7D%2Ca_%7B0%7D%2Cs_%7B1%7D%2Ca_%7B1%7D%2C...%2Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%20%5C%5C%20%3D%20%26%20Pr%28s_%7Bt%7D%7Cs_%7B0%7D%2Ca_%7B0%7D%2Cs_%7B1%7D%2Ca_%7B1%7D%2C...%2Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%20%5C%5C%20%3D%20%26%20Pr%28s_%7Bt%7D%7Ch_%7Bt-1%7D%2CC%28h_t%7B%7D%29a_%7Bt-1%7D%29%20%5C%5C%20%3D%20%26%20Pr%28s_%7Bt%7D%7CC%28h_%7Bt-1%7D%29%2Ca_%7Bt-1%7D%29%20%5C%5C%20%3D%20%26%20Pr%28s_%7Bt%7D%7Cs_%7Bt-1%7D%2Ca_%7Bt-1%7D%29%20%5Cend%7Balign*%7D)
 
-![equation](https://latex.codecogs.com/svg.latex?R%28C%28h_%7Bt%7D%29%2Ca%2C%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20m%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%20%3D%20B%28h_%7Bt&plus;1%7D%29%2C%5C%5C%200%20%26%20%5Ctextrm%7Botherwise%2C%7D%20%5Cend%7Bmatrix%7D%5Cright.)
+### 4.2 Reward Function
+
+온라인 LTR 도메인에서 유저 클릭을 일반적으로 reward로 설정하는 경우가 많음. 하지만 E-commerce의 특성상 유저 클릭보다 실제 구매까지 검색 세션이 이어지는지를 더 중요한 reward로 보았다. 유저가 h_t+1에서 물건을 구매할 확률 b(h_t+1)을 정의하고 이때 기대 구매 가격을 m(h_t+1)로 정의하여 이를 reward로 정의함. 아래 수식과 같다.
+
+![equation](https://latex.codecogs.com/svg.latex?R%28C%28h_%7Bt%7D%29%2Ca%2C%7Bs%7D%27%29%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%20m%28h_%7Bt&plus;1%7D%29%20%26%20%5Ctextrm%7Bif%20%7D%20%7Bs%7D%27%20%3D%20B%28h_%7Bt&plus;1%7D%29%2C%5C%5C%200%20%26%20%5Ctextrm%7Botherwise%2C%7D%20%5Cend%7Bmatrix%7D%5Cright)
+
+### 4.3 Discount Rate
+discount rate는 agent의 목적함수에서 미래 reward의 중요도를 정의하는 MDP에서 중요한 파라미터이다.
+long-time 누적 reward를 최대화하는 목적함수는 discount rate의 적정값을 찾는 것과 동일한 결과를 가져온다.
 
 ![equation](https://latex.codecogs.com/svg.latex?%5Cbegin%7Balign*%7D%20V_%7B%5Cgamma%20%7D%5E%7B%5Cpi%20%7D%28C_%7Bt%7D%5E%7B%5Cpi%20%7D%29%20%26%3D%20E%5E%7B%5Cpi%20%7D%5Cleft%20%5C%7B%20%5Csum_%7Bk%3D1%7D%5E%7BT-t%7D%5Cgamma%20%5E%7Bk-1%7Dr_%7Bt&plus;k%7D%7CC_%7Bt%7D%5E%7B%5Cpi%20%7D%20%5Cright%20%5C%7D%20%5C%5C%20%26%3D%20E%5E%7B%5Cpi%20%7D%5Cleft%20%5C%7B%20r_%7Bt&plus;1%7D%20&plus;%20%5Cgamma%20r_%7Bt&plus;2%7D%20&plus;%20%5Ccdots%20&plus;%20%5Cgamma%20%5E%7BT-t-1%7Dr_%7BT%7D%7CC_%7Bt%7D%5E%7B%5Cpi%20%7D%20%5Cright%20%5C%7D%20%5Cend%7Balign*%7D)
 
@@ -109,5 +133,11 @@ q를 입력 쿼리라 하자. D는 q와 연관된 모든 아이템 셋이다.
 ![equation](https://latex.codecogs.com/svg.latex?%5Ctriangle%20w%20%5Cleftarrow%20a_%7Bw%7D%5Ctriangledown%20_%7Bw%7DQ%5E%7Bw%7D%28s%2Ca%29%28b%28%7Bh%7D%27%29m%28%7Bh%7D%27%29&plus;c%28%7Bh%7D%27%29Q%5E%7Bw%7D%28%7Bs%7D%27%2C%7Ba%7D%27%29-Q%5E%7Bw%7D%28s%2Ca%29%29)
 
 ## 6. Experiments
+두가지 실험을 통해 알고리즘의 성능을 입증한다. 첫번째는 시뮬레이션을 통한 기존 LTR알고리즘과 제안한 DPG-FBE와의 성능 비교, 두번째는 TaoBao(상용 어플리케이션에 적용된 엔진인듯)에 적용해서 확인하는 방법
+
+### 6.1 Simulation
+아이템 통계정보와 사용자 행동을 기반으로 시뮬레이션을 진행했으며, 각 페이지당 10개의 아이템(K = 10)이며 최대 100개의 ranking state가 있음을 가정함. 아이템은 샘플링한 1000개의 의류 제품이며 유저별 사용자 행동 모델을 기반으로 각각의 액션 확률을 계산한다. 
+DPG-FBE에 딥러닝을 붙인 모델을 최종적으로 검증에 사용하였음. policy와 value function을 추정하기 위해서. LTR 모델 5가지와 동일한 시뮬레이션으로 비교 검증 하였는데 더 구매량을 늘리는 결과가 나온 것을 보여준다.
 
 ## 7. Conclusions
+논문에서는 E-commerce 검색 상황에서의 흐름을 강화 학습 모델에 적용시키는 방법을 제시함.첫째로 검색의 개념을 MDP에 맞추어 정의하였고, 둘째로 누적 보상량을 극대화하는 방법이 필요함을 이론적으로 입증하였음. 마지막으로 시뮬레이션 결과 기존 LTR 방법 대비 30%이상 상품 판매량이 증가하는 것을 확인 할 수 있었음
