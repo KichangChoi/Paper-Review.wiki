@@ -162,7 +162,7 @@ SSMDP도 같은 문제점이 존재하며 오직 마지막 step의 보상만 0�
 위와 같은 full backup 업데이트 방식을 사용하면 보상이나 되돌아 가는 것에 따른 샘플링 에러를 방지할 수 있다. 더욱이 샘플당 Q-learning과 같이 학습을 적용할 수 있다. 
 이전 방식들과는 다르게 전체 모델과 전이 확률에 영향을 미치지 않고 구매 확률, 지속 확률, 예상 지불 금액에 대한 모델에만 영향을 끼치는 방식이다. 제시한 방식은 온,오프라인 방식으로 모두 학습을 하는것이 가능하며 이를 Deterministic Policy Gradient with Full Backup Estimation (DPG-FBE)라 한다.
 
-
+![image](https://github.com/KichangChoi/Paper-Review/blob/master/7EF2002A-A4ED-44F6-91B9-1556AE98B3C5.jpg)
 
 파라미터 세타와 w는 검색엔진과 유저 액션이 모두 끝난 이후에 한번 업데이트 된다. Exploration 그리디 방식이나 랜덤 노이즈를 가하는 방식으로 수행된다. 랭킹 정책에 특정한 모델을 가정하고 이 방법을 제안하는 것은 아니지만, 뉴럴넷 같은 비선형 모델이 더 적합하다.(state, action이 방대하므로)
 
